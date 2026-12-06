@@ -25,6 +25,7 @@ jobs:
             exit 1
           fi
           unzip -o "$ZIP_FILE" -d project_src
+          find project_src -name "*.kt" -exec sed -i 's/iceTransportPolicy/iceTransportsType/g; s/IceTransportPolicy/IceTransportsType/g' {} +
           SETTINGS_FILE=$(find project_src -name 'settings.gradle*' | head -n 1)
           PROJ_DIR=$(dirname "$SETTINGS_FILE")
           echo "PROJ_DIR=$PROJ_DIR" >> $GITHUB_ENV
